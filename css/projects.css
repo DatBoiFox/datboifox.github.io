@@ -1,0 +1,107 @@
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: var(--space-5) var(--space-4);
+}
+
+.project__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.project__tile {
+  --frame-color: var(--color-blueprint-deep);
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(100% - 2 * var(--pixel));
+  aspect-ratio: 1;
+  background-color: var(--color-blueprint);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.3) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size:
+    24px 24px,
+    24px 24px,
+    6px 6px,
+    6px 6px;
+  background-position: center;
+  transition: transform var(--transition-base);
+}
+
+.project__tile::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 2px dashed rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+}
+
+.project__icon {
+  width: 46%;
+  height: 46%;
+  color: var(--color-blueprint-line);
+  transition: transform var(--transition-base);
+}
+
+.project__number {
+  position: absolute;
+  right: 12px;
+  bottom: 9px;
+  color: rgba(255, 255, 255, 0.75);
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+}
+
+.project__name {
+  max-width: 100%;
+  font-family: var(--font-pixel);
+  font-size: 0.9rem;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition: color var(--transition-fast);
+}
+
+.project__link:hover .project__tile,
+.project__link:focus-visible .project__tile {
+  --frame-color: var(--color-fox);
+
+  transform: translateY(-4px);
+}
+
+.project__link:hover .project__icon,
+.project__link:focus-visible .project__icon {
+  transform: scale(1.1);
+}
+
+.project__link:hover .project__name,
+.project__link:focus-visible .project__name {
+  color: var(--color-fox-light);
+}
+
+.project__link:focus-visible {
+  outline-offset: var(--space-2);
+}
+
+.project-grid__empty {
+  grid-column: 1 / -1;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 40rem) {
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-3);
+  }
+
+  .project__name {
+    font-size: 0.8rem;
+  }
+}

@@ -1,0 +1,220 @@
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.site-header,
+.page,
+.site-footer {
+  width: min(100% - 2 * var(--space-5), var(--content-width));
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding-block: var(--space-3);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-pixel);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: color var(--transition-fast);
+}
+
+.brand__icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  transition: transform var(--transition-base);
+}
+
+.brand:hover {
+  color: var(--color-fox-light);
+}
+
+.brand:hover .brand__icon {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-block: var(--space-1) var(--space-3);
+}
+
+.info {
+  display: grid;
+  grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr);
+  gap: var(--space-5);
+}
+
+.panel {
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  background: var(--color-panel);
+}
+
+.panel__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  color: var(--color-fox-light);
+  font-family: var(--font-pixel);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.panel__title::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--color-fox);
+  box-shadow: 4px 4px 0 0 var(--color-fox-dark);
+}
+
+.about__text {
+  color: var(--color-text-muted);
+  font-size: 0.975rem;
+  white-space: pre-line;
+}
+
+.contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.contact-list__link {
+  --frame-color: var(--color-frame);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-panel);
+  color: var(--color-text);
+  font-family: var(--font-pixel);
+  font-size: 0.95rem;
+  transition:
+    color var(--transition-fast),
+    transform var(--transition-base);
+}
+
+.contact-list__link:hover {
+  --frame-color: var(--color-fox);
+
+  color: var(--color-fox-light);
+  transform: translateY(-2px);
+}
+
+.contact-list__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.site-footer {
+  padding-block: var(--space-1) var(--space-3);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.site-footer__copyright {
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+}
+
+.not-found {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: var(--space-5);
+  min-height: 80vh;
+  text-align: center;
+}
+
+.not-found__icon {
+  width: 6rem;
+  height: 6rem;
+  image-rendering: pixelated;
+}
+
+.not-found__title {
+  color: var(--color-fox);
+  font-family: var(--font-pixel);
+  font-size: clamp(3rem, 10vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.not-found__text {
+  color: var(--color-text-muted);
+}
+
+.button {
+  display: inline-block;
+  padding: var(--space-2) var(--space-5);
+  background: var(--color-fox);
+  color: var(--color-bg);
+  font-family: var(--font-pixel);
+  font-weight: 600;
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-base);
+}
+
+.button.pixel-frame {
+  --frame-color: var(--color-fox-dark);
+}
+
+.button:hover {
+  background: var(--color-fox-light);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 52rem) {
+  .info {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .site-header,
+  .page,
+  .site-footer {
+    width: min(100% - 2 * var(--space-4), var(--content-width));
+  }
+
+  .brand {
+    font-size: 1.2rem;
+  }
+
+  .contact-list {
+    gap: var(--space-3);
+  }
+
+  .contact-list__link {
+    padding: var(--space-1);
+  }
+
+  .contact-list__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
